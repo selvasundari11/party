@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Event</title>
+  <link rel="stylesheet" href="css/styles.css" />
+<style>
+/* General Layout and Reset */
+.about-us-page {
+    font-family: Arial, sans-serif;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.text-block {
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* 1. Hero Banner Styling (using IMG tag) */
+.hero-banner-about {
+    position: relative;
+    height: 400px; /* Adjust height for the large banner */
+    overflow: hidden;
+    margin-bottom: 40px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-overlay-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Add a dark gradient or solid overlay to improve text readability */
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7)); 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Align text near the top/center */
+    align-items: flex-end; /* Align content to the right side */
+    padding: 60px 40px;
+}
+
+.hero-title {
+    font-size: 3em;
+    font-weight: 800;
+    line-height: 1.2;
+    color: white;
+    text-align: right;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+    margin: 0;
+}
+
+.highlight-white {
+    color: #fff; /* Keeping it white as in the image */
+}
+
+/* 2. Main Content Grid (About Us and Floral Arch) */
+.main-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 40px;
+    padding: 0 20px 40px;
+}
+
+.media-visual-box {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.arch-image {
+    width: 100%;
+    height: auto;
+    max-height: 350px; /* Keep image height reasonable */
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* 3. Stats Section */
+.stats-section {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 20px;
+    margin: 40px 0;
+    text-align: center;
+    background-color: #f0f0f0; /* Light background for the stats bar */
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 2em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    color: #777;
+    text-transform: uppercase;
+}
+
+/* 4. What We Offer Section */
+.offer-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 40px;
+    padding: 40px 20px 60px;
+}
+
+.offer-image {
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: 2em;
+    }
+    .main-content-grid, .offer-content-grid {
+        grid-template-columns: 1fr; /* Stack columns vertically on smaller screens */
+        padding: 20px;
+    }
+    
+    .offer-content-grid {
+        /* Reverse the order so the text comes before the image on mobile for "What We Offer" */
+        grid-template-areas: 
+            "text" 
+            "image";
+    }
+    
+    .offer-image-box { grid-area: image; }
+    .offer-text-box { grid-area: text; }
+
+    .stats-section {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .stat-item {
+        flex: 0 0 45%; /* Two stats per row */
+    }
+}
+/* General Styling */
+.who-we-are-and-contact-section {
+    font-family: Arial, sans-serif;
+    color: #333;
+    max-width: 1000px; /* Constrain max width for desktop viewing */
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Section Titles */
+.who-we-are-and-contact-section h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.who-we-are-and-contact-section p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* 1. Who We Are? Layout */
+.who-we-are-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.who-we-are-text {
+    flex: 1; /* Takes up the left side space */
+}
+
+.who-we-are-image-box {
+    flex: 0 0 45%; /* Image takes up a fixed portion of the container */
+    overflow: hidden;
+}
+
+.who-we-are-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px; /* Optional: adds a slight corner */
+}
+
+/* 2. Your Dreams, Our Dreams... Contact Snippet */
+.contact-dreams-container {
+    display: flex;
+    align-items: center;
+    max-width: 90%; /* Smaller width inside the main container */
+    margin: 40px auto;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.contact-image-box {
+    flex: 0 0 35%; /* Image takes up about 35% of the contact box */
+    margin-right: 25px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.contact-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.contact-dreams-content {
+    flex: 1; /* Takes up the remaining space */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contact-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.contact-description {
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.view-button {
+    align-self: flex-end; /* Aligns the button to the bottom right */
+    padding: 8px 25px;
+    background-color: #b0b0b0; /* Light gray background */
+    color: #333;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    /* Stack "Who We Are?" vertically */
+    .who-we-are-container {
+        flex-direction: column;
+    }
+    .who-we-are-image-box {
+        flex: auto;
+    }
+
+    /* Adjust the contact snippet for better mobile stacking */
+    .contact-dreams-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+    .contact-image-box {
+        flex: auto;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    .contact-dreams-content {
+        align-items: flex-start; /* Reset text alignment */
+    }
+    .view-button {
+        align-self: flex-start; /* Align button with text block */
+    }
+}
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>One</span>
+      <span>Event</span>
+    </div>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="venue.html">Venue</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="media.html">Media</a>
+        <a href="about.html">About</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+  </header>
+<section class="about-us-page">
+    
+    <div class="hero-banner-about">
+        <img src="images/image 11.png" alt="Happy couple on their wedding day" class="hero-image">
+        
+        <div class="banner-overlay-text">
+            <h1 class="hero-title">We bring <span class="highlight-white">dream weddings</span> to life!</h1>
+        </div>
+    </div>
+
+    <div class="main-content-grid">
+        
+        <div class="about-us-box">
+            <h2 class="section-title">About Us</h2>
+            <p class="text-block">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+            <p class="text-block">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+        </div>
+
+        <div class="media-visual-box">
+            <img src="images/image 7.png" alt="A wedding floral arch setup" class="arch-image">
+        </div>
+        
+    </div>
+    
+    <div class="stats-section">
+        <div class="stat-item">
+            <span class="stat-number">10,000</span>
+            <span class="stat-label">Wedding Vendors</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">20,000</span>
+            <span class="stat-label">Annual Weddings</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">1,000</span>
+            <span class="stat-label">Wedding Venues</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">1.5 M</span>
+            <span class="stat-label">Monthly Followers</span>
+        </div>
+    </div>
+
+    <div class="offer-content-grid">
+        
+        <div class="offer-image-box">
+            <img src="images/image 8.png" alt="Flat lay of wedding planning items" class="offer-image">
+        </div>
+
+        <div class="offer-text-box">
+            <h2 class="section-title">What We Offer?</h2>
+            <p class="text-block">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+            </p>
+            <p class="text-block">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+        </div>
+        
+    </div>
+
+</section>
+<section class="who-we-are-and-contact-section">
+    
+    <div class="who-we-are-container">
+        <div class="who-we-are-text">
+            <h2>Who We Are?</h2>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+            </p>
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+        </div>
+        <div class="who-we-are-image-box">
+            <img src="images/image 9.png" alt="A photographer showing a newly married couple photos on her camera" class="who-we-are-image">
+        </div>
+    </div>
+
+    <div class="contact-dreams-container">
+        <div class="contact-image-box">
+            <img src="images/image 10.png" alt="A couple dressed in traditional wedding attire on the beach" class="contact-image">
+        </div>
+        
+        <div class="contact-dreams-content">
+            <h2 class="contact-title">Your Dreams, Our Dreams...</h2>
+            <p class="contact-description">
+                We love to hear from our precious users. For any feedback or queries simply write in to...
+            </p>
+            <button class="view-button">View</button>
+        </div>
+    </div>
+
+</section>
+<!-- Footer -->
+<footer class="one-footer">
+    <div class="footer-brand">
+      <div class="logo-one">One</div>
+      <div class="logo-event">Event</div>
+      <div class="footer-social-title">Social Media</div>
+      <div class="footer-social">
+        <span>fb</span>
+        <span>tw</span>
+        <span>in</span>
+        <span>yt</span>
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h4>Venues</h4>
+        <a href="#">Chennai</a>
+        <a href="#">Mumbai</a>
+        <a href="#">Dubai</a>
+        <a href="#">Delhi</a>
+        <a href="#">Madurai</a>
+        <a href="#">Kanniyakumari</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Suppliers</h4>
+        <a href="#">Photographers</a>
+        <a href="#">Decorators</a>
+        <a href="#">Venues Planner</a>
+        <a href="#">Choreographers</a>
+        <a href="#">Designers</a>
+        <a href="#">Makeup Artists</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe To Get Latest Media Updates</p>
+        <button class="btn-live-chat">Live Chat</button>
+        <p class="made-by">Made wit love by<br><a href="#">thecreation.design</a></p>
+      </div>
+    </div>
+  </footer>
+</section>
+  
+  </main>
+  
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  </script>
+
+</body>
+</html>

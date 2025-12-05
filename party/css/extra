@@ -1,0 +1,19 @@
+/* ---------- Hero section ---------- */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* keeps the image covering hero */
+    z-index: -1;         /* put image behind text */
+  }

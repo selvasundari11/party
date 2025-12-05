@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Event</title>
+  <link rel="stylesheet" href="css/styles.css" />
+<style>
+/* General Styling */
+.contact-page-section {
+    font-family: Arial, sans-serif;
+    color: #333;
+    max-width: 1000px; 
+    margin: 0 auto;
+}
+
+/* 1. Hero Banner Styling (using IMG tag) */
+.hero-banner-contact {
+    position: relative;
+    height: 250px; 
+    overflow: hidden;
+}
+
+.contact-hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-overlay-text-contact {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark overlay for text contrast */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-title-contact {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: white;
+    text-align: center;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+    margin: 0;
+}
+
+/* 2. Main Contact Grid Layout */
+.contact-main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr; /* Form slightly wider than details */
+    gap: 40px;
+    padding: 30px 20px 60px;
+}
+
+/* A. Contact Form Styling */
+.contact-form-container h2 {
+    font-size: 1.6em;
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="tel"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 0.95em;
+    resize: vertical;
+}
+
+.contact-form textarea {
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.submit-button {
+    width: 150px;
+    padding: 10px;
+    background-color: #b0b0b0; /* Light gray button color */
+    color: #333;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    /* Aligns button to the left/center of the form structure */
+}
+
+.submit-button:hover {
+    background-color: #999;
+}
+
+/* B. Contact Details Styling */
+.contact-details-container {
+    padding-top: 50px; /* Align details visually with the form structure */
+}
+
+.detail-block {
+    margin-bottom: 30px;
+}
+
+.detail-block h3 {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.detail-block p {
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.detail-block a {
+    color: #333;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .contact-main-grid {
+        grid-template-columns: 1fr; /* Stack columns vertically on mobile */
+        gap: 30px;
+    }
+    .contact-details-container {
+        padding-top: 0;
+    }
+}
+/* Container Styles */
+.contact-section-container {
+    display: flex;
+    max-width: 700px; /* Adjust as needed */
+    margin: 20px auto; /* Center the container on the page */
+    border: 1px solid #ccc;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+/* Image Styles */
+.image-box {
+    flex: 0 0 40%; /* Image takes up 40% of the container width */
+    margin-right: 20px;
+    overflow: hidden; /* Ensures the image doesn't bleed out */
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover; /* Ensures the image covers the area nicely */
+    border-radius: 5px; /* Optional: adds a slight rounded corner to the image */
+}
+
+/* Text Content Styles */
+.text-content {
+    flex: 1; /* Takes up the remaining space (60%) */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes the button to the bottom right */
+}
+
+.title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.description {
+    font-size: 1em;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+/* Button Styles */
+.view-button {
+    align-self: flex-end; /* Aligns the button to the right */
+    padding: 8px 25px;
+    background-color: #b0b0b0; /* Light gray background */
+    color: #333; /* Darker text for contrast */
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.view-button:hover {
+    background-color: #a0a0a0;
+}
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">
+      <span>One</span>
+      <span>Event</span>
+    </div>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+
+    <nav class="nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="venue.html">Venue</a>
+        <a href="suppliers.html">Suppliers</a>
+        <a href="media.html">Media</a>
+        <a href="about.html">About</a>
+        <a href="contactus.html">Contact Us</a>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+      </nav>
+  </header>
+<section class="contact-page-section">
+    
+    <div class="hero-banner-contact">
+        <img src="images/image 5.png" alt="A married couple holding hands in traditional wedding attire" class="contact-hero-image">
+        
+        <div class="banner-overlay-text-contact">
+            <h1 class="hero-title-contact">We bring dream weddings to life!</h1>
+        </div>
+    </div>
+
+    <div class="contact-main-grid">
+        
+        <div class="contact-form-container">
+            <h2>Say Hello!</h2>
+            <form action="#" method="POST" class="contact-form">
+                
+                <label for="full-name">Full Name</label>
+                <input type="text" id="full-name" name="fullName" placeholder="Enter Name">
+
+                <label for="contact-number">Contact Number</label>
+                <input type="tel" id="contact-number" name="contactNumber" placeholder="Contact Number">
+
+                <label for="email-address">Email Address</label>
+                <input type="email" id="email-address" name="emailAddress" placeholder="Email Address">
+
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Enter Your Message"></textarea>
+
+                <button type="submit" class="submit-button">Submit</button>
+            </form>
+        </div>
+
+        <div class="contact-details-container">
+            
+            <div class="detail-block">
+                <h3>Vendors</h3>
+                <p>
+                    If you are a registered vendor or a business looking to promote your brand on our portal, please send in your queries at <a href="mailto:vendors@comany.com">vendors@comany.com</a>
+                </p>
+            </div>
+
+            <div class="detail-block">
+                <h3>Marketing Collaborations</h3>
+                <p>
+                    For brand collaborations - sponsored content, social media activations etc., please write into <a href="mailto:partnerships@comany.com">partnerships@comany.com</a>
+                </p>
+            </div>
+
+            <div class="detail-block">
+                <h3>Wedding Submissions</h3>
+                <p>
+                    &lt;Company Name&gt; features wedding across cultures, styles and budgets. To submit your wedding, kindly email us 15-20 photos at <a href="mailto:submissions@comany.com">submissions@comany.com</a>
+                </p>
+            </div>
+
+            <div class="detail-block">
+                <h3>Careers</h3>
+                <p>
+                    We are a team of passionate young minds looking to reinvent the wedding space. Please check our careers page for current openings and email us at <a href="mailto:hr@comany.com">hr@comany.com</a>
+                </p>
+            </div>
+
+            <div class="detail-block">
+                <h3>Customers</h3>
+                <p>
+                    We love to hear from our precious users. For any feedback or queries simply write in to <a href="mailto:info@comany.com">info@comany.com</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<div class="contact-section-container">
+    <div class="image-box">
+        <img src="images/Rectangle 9 (3).png" alt="A woman wearing heavy bridal makeup and jewelry">
+    </div>
+    <div class="text-content">
+        <h2 class="title">Yours Dreams, Our Dreams...</h2>
+        <p class="description">
+            We love to hear from our precious users. For any feedback or queries simply write in to
+        </p>
+        <button class="view-button">View</button>
+    </div>
+</div>
+<!-- Footer -->
+<footer class="one-footer">
+    <div class="footer-brand">
+      <div class="logo-one">One</div>
+      <div class="logo-event">Event</div>
+      <div class="footer-social-title">Social Media</div>
+      <div class="footer-social">
+        <span>fb</span>
+        <span>tw</span>
+        <span>in</span>
+        <span>yt</span>
+      </div>
+    </div>
+
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h4>Venues</h4>
+        <a href="#">Chennai</a>
+        <a href="#">Mumbai</a>
+        <a href="#">Dubai</a>
+        <a href="#">Delhi</a>
+        <a href="#">Madurai</a>
+        <a href="#">Kanniyakumari</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Suppliers</h4>
+        <a href="#">Photographers</a>
+        <a href="#">Decorators</a>
+        <a href="#">Venues Planner</a>
+        <a href="#">Choreographers</a>
+        <a href="#">Designers</a>
+        <a href="#">Makeup Artists</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms &amp; Conditions</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p>Subscribe To Get Latest Media Updates</p>
+        <button class="btn-live-chat">Live Chat</button>
+        <p class="made-by">Made wit love by<br><a href="#">thecreation.design</a></p>
+      </div>
+    </div>
+  </footer>
+</section>
+  
+  </main>
+  
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+  </script>
+
+</body>
+</html>

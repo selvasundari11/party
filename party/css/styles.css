@@ -1,0 +1,718 @@
+
+/* ---------- Base styles ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- Header / Navbar ---------- */
+
+
+
+
+.logo span:nth-child(1) {
+  font-family: "Georgia", serif;
+  font-size: 1.6rem;
+  color: #e61f8a;
+}
+.logo span:nth-child(2) {
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+/* make links centered inside nav area */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;   /* center logo + nav block */
+    padding: 0.75rem 1.25rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  
+  
+  
+  .nav {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    font-size: 0.95rem;
+  }
+  
+  
+  .logo {
+    margin-right: 2rem;
+  }
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.nav-links a {
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+
+.nav-links a.active {
+  font-weight: 600;
+}
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2rem;
+  width: 100%;
+  height: 2px;
+  background: #000;
+}
+
+.nav-links .signup {
+  font-weight: 600;
+}
+
+/* Mobile toggle button */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 22px;
+  height: 2px;
+  background: #000;
+}
+.page-container {
+    max-width: 1200px;      /* same as .section-block */
+    margin: 0 auto;
+    padding: 0 1rem;        /* same side padding */
+    margin-top: 70px;       /* offset for fixed navbar height */
+  }
+  
+
+/* ---------- Hero section ---------- */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 75%;
+    object-fit: cover;
+    z-index: -1;
+  }
+  
+  
+  .hero-content {
+    position: relative;
+    color: #fff;
+    text-align: center;
+  }
+  
+
+.hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.hero-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero select,
+.hero button {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.hero select {
+  background: #ffffff;
+  color: #666;
+  appearance: none;
+}
+
+.hero button {
+  background: #bbbbbb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.hero button:hover {
+  background: #a0a0a0;
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-filters {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    display: none;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+/* Container spacing for each section */
+.section-block {
+    padding: 2rem 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Title + "View all" */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  
+  .section-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .section-header .view-all {
+    font-size: 0.9rem;
+    color: #777;
+    text-decoration: none;
+  }
+  
+  /* Card grid (responsive) */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  
+  .card {
+    background: #ffffff;
+    cursor: pointer;
+  }
+  
+  .card img {
+    width: 100%;
+    display: block;
+    border-radius: 2px;
+  }
+  
+  .card h3 {
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 0.6rem;
+  }
+  
+  /* Pagination */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+  }
+  
+  .pagination button {
+    border: none;
+    background: #f2f2f2;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  
+  .pagination button.active {
+    background: #999999;
+    color: #ffffff;
+  }
+  
+  /* ---------- Responsive breakpoints ---------- */
+  @media (max-width: 992px) {
+    .card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+  
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* Pagination dots/buttons above card */
+.simple-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 1rem 0;
+  }
+  
+  .simple-pagination button {
+    border: none;
+    background: #f2f2f2;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  
+  .simple-pagination button.active {
+    background: #999999;
+    color: #ffffff;
+  }
+  
+  /* Main promo card */
+  .dreams-card {
+    max-width: 1000px;
+    margin: 0 auto 2rem;
+    border: 1px solid #ddd;
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.25rem;
+    background: #ffffff;
+  }
+  
+  .dreams-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  
+  .dreams-content h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .dreams-content p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 1.25rem;
+  }
+  
+  .dreams-btn {
+    border: none;
+    background: #c4c4c4;
+    padding: 0.6rem 2.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  
+  /* Featured videos header */
+  .videos-section {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+    padding: 0 0.5rem;
+  }
+  
+  .videos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  
+  .videos-header h3 {
+    font-size: 1.1rem;
+  }
+  
+  .videos-header .view-all {
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: #777;
+  }
+  
+  /* Video grid (responsive) */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  
+  .video-card {
+    border: 1px solid #e5e5e5;
+    background: #ffffff;
+  }
+  
+  .video-card .thumb img {
+    width: 100%;
+    display: block;
+  }
+  
+  .video-title {
+    font-size: 0.85rem;
+    padding: 0.45rem 0.5rem 0.6rem;
+  }
+  
+  /* ---------- Responsive breakpoints ---------- */
+  
+  /* Medium screens: 3 cards per row, card image and text stacked */
+  @media (max-width: 992px) {
+    .dreams-card {
+      grid-template-columns: 1fr;
+    }
+  
+    .video-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  
+  /* Tablets / small screens: 2 cards per row */
+  @media (max-width: 768px) {
+    .video-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  
+    .videos-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+  }
+  
+  /* Phones: 1 card per row */
+  @media (max-width: 480px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  :root {
+    --primary: #000;
+    --accent: #ff4fa0;
+    --light-gray: #f5f5f5;
+    --text-muted: #7a7a7a;
+    --border-radius: 18px;
+    --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --footer-bg: #fafafa;
+    --dot-inactive: #d6d6d6;
+  }
+  
+  /* Layout helpers */
+  .reviews {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #111;
+    padding: 40px 20px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  
+  /* Title */
+  .reviews-title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  
+  /* Slider */
+  .reviews-slider {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  /* Dots (below card in your image, but HTML placed above; adjust via margin) */
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .slider-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: var(--dot-inactive);
+    cursor: pointer;
+  }
+  
+  .slider-dots .dot.active {
+    width: 22px;
+    background: #999;
+  }
+  
+  /* Review Card */
+  .review-card {
+    position: relative;
+    background: #f0f0f0;
+    border-radius: var(--border-radius);
+    padding: 40px 70px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-soft);
+    max-width: 800px;
+    width: 100%;
+  }
+  
+  /* Arrows */
+  .nav-btn {
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  
+  /* Inner card */
+  .review-card-inner {
+    background: #fff;
+    border-radius: var(--border-radius);
+    padding: 30px 30px 25px;
+    margin: 0 18px;
+    position: relative;
+  }
+  
+  /* Avatar */
+  .review-avatar-wrapper {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -45px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #fff;
+    background: #ddd;
+  }
+  
+  .review-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  /* Name & text */
+  .review-name {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  
+  .review-text {
+    margin-top: 10px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  /* Footer */
+  .one-footer {
+    background: var(--footer-bg);
+    border-radius: 18px 18px 0 0;
+    padding: 30px 20px 20px;
+    margin-top: 40px;
+  }
+  
+  /* Brand block */
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .logo-one {
+    font-family: "Brush Script MT", cursive;
+    font-size: 34px;
+    color: var(--accent);
+  }
+  
+  .logo-event {
+    margin-top: -6px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+  
+  .footer-social-title {
+    font-size: 13px;
+    font-weight: 500;
+  }
+  
+  .footer-social span {
+    font-size: 12px;
+    margin-right: 8px;
+    display: inline-block;
+  }
+  
+  /* Columns */
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+  }
+  
+  .footer-col h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  
+  .footer-col a {
+    display: block;
+    text-decoration: none;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  
+  .footer-col a:hover {
+    color: #000;
+  }
+  
+  .footer-col p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  
+  /* Live Chat button */
+  .btn-live-chat {
+    margin-top: 10px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1px solid #000;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  
+  .btn-live-chat:hover {
+    background: #000;
+    color: #fff;
+  }
+  
+  .made-by {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  
+  .made-by a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    .review-card {
+      padding: 35px 40px;
+    }
+  
+    .review-card-inner {
+      margin: 0 12px;
+      padding: 28px 22px 22px;
+    }
+  
+    .footer-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .reviews {
+      padding: 30px 15px 15px;
+    }
+  
+    .review-card {
+      padding: 35px 20px;
+    }
+  
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  
+    .nav-btn.prev {
+      left: 10px;
+    }
+  
+    .nav-btn.next {
+      right: 10px;
+    }
+  
+    .review-card-inner {
+      margin: 0;
+    }
+  
+    .footer-columns {
+      grid-template-columns: 1fr;
+    }
+  
+    .footer-brand {
+      align-items: center;
+      text-align: center;
+    }
+  }
+  
